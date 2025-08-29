@@ -1,0 +1,37 @@
+<div class="transaction-container">
+  <h2 class="page-title">Transactions</h2>
+
+  <div class="transaction-list">
+    <ng-container *ngFor="let transaction of transactions; trackBy: trackByTransactionId">
+      <mat-card class="transaction-card">
+        <div class="transaction-content">
+          <div class="transaction-icon" [class.incoming]="transaction.type === 'incoming'">
+            <mat-icon>
+              {{transaction.type === 'incoming' ? 'arrow_downward' : 'arrow_upward'}}
+            </mat-icon>
+          </div>
+
+          <div class="transaction-details">
+            <div class="primary-details">
+              <span class="recipient">{{transaction.recipient}}</span>
+              <span class="amount" [class.incoming]="transaction.type === 'incoming'">
+                {{transaction.type === 'incoming' ? '+' : '-'}}{{transaction.currency}} {{transaction.amount.toFixed(2)}}
+              </span>
+            </div>
+
+            <div class="secondary-details">
+              <span class="description">{{transaction.description}}</span>
+              <div class="status-time">
+                <mat-chip [color]="getStatusColor(transaction.status)">
+                  {{transaction.status}}
+                </mat-chip>
+                <span class="time">{{formatDate(transaction.date)}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card>
+    </ng-container>
+  </div>
+</div>
+<app-payment-ui></app-payment-ui>

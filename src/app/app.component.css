@@ -1,0 +1,64 @@
+
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.app-title {
+  margin-left: 8px;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 56px;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.bottom-nav button {
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+}
+
+.bottom-nav mat-icon {
+  margin: 0;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+}
+
+/* Add padding to main content to account for fixed header and footer */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+router-outlet + * {
+  display: block;
+  min-height: calc(100vh - var(--app-bar-height) - var(--bottom-nav-height));
+}
+
+/* Only add padding when not on login page */
+:host:not(.login-page) router-outlet + * {
+  padding: var(--app-bar-height) 0 var(--bottom-nav-height) 0;
+}

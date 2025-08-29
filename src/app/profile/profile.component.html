@@ -1,0 +1,115 @@
+<div class="profile-container">
+  <mat-card class="profile-card">
+    <div class="profile-header">
+      <div class="photo-container">
+        <ng-container *ngIf="!isPhotoEmpty(); else initialsAvatar">
+          <img [src]="isEditing ? editedProfile.photoUrl : userProfile.photoUrl"
+               alt="Profile Photo"
+               class="profile-photo">
+        </ng-container>
+        <ng-template #initialsAvatar>
+          <div class="profile-photo initials-avatar">
+            {{ getInitials() }}
+          </div>
+        </ng-template>
+        @if (isEditing) {
+          <button mat-mini-fab color="primary"
+                  class="change-photo-button"
+                  (click)="triggerPhotoUpload()">
+            <mat-icon>photo_camera</mat-icon>
+          </button>
+          <input type="file"
+                 id="photoUpload"
+                 hidden
+                 accept="image/*"
+                 (change)="onPhotoChange($event)">
+        }
+      </div>
+      <h2 class="profile-name">{{userProfile.firstName}} {{userProfile.lastName}}</h2>
+      <p class="profile-account">Account: {{userProfile.accountNumber}}</p>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="profile-content">
+      @if (!isEditing) {
+        <div class="info-section">
+          <div class="info-item">
+            <mat-icon>email</mat-icon>
+            <div class="info-text">
+              <span class="label">Email</span>
+              <span class="value">{{userProfile.email}}</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <mat-icon>phone</mat-icon>
+            <div class="info-text">
+              <span class="label">Phone</span>
+              <span class="value">{{userProfile.phone}}</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <mat-icon>location_on</mat-icon>
+            <div class="info-text">
+              <span class="label">Address</span>
+              <span class="value">{{userProfile.address}}</span>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (isEditing) {
+        <form class="edit-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>First Name</mat-label>
+              <input matInput [(ngModel)]="editedProfile.firstName" name="firstName">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Last Name</mat-label>
+              <input matInput [(ngModel)]="editedProfile.lastName" name="lastName">
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" [(ngModel)]="editedProfile.email" name="email">
+            <mat-icon matSuffix>email</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput [(ngModel)]="editedProfile.phone" name="phone">
+            <mat-icon matSuffix>phone</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Address</mat-label>
+            <textarea matInput [(ngModel)]="editedProfile.address" name="address" rows="2"></textarea>
+            <mat-icon matSuffix>location_on</mat-icon>
+          </mat-form-field>
+        </form>
+      }
+    </div>
+
+    <div class="profile-actions">
+      @if (!isEditing) {
+        <button mat-raised-button color="primary" (click)="toggleEdit()">
+          <mat-icon>edit</mat-icon>
+          Edit Profile
+        </button>
+      } @else {
+        <button mat-raised-button color="primary" (click)="toggleEdit()">
+          <mat-icon>save</mat-icon>
+          Save Changes
+        </button>
+        <button mat-stroked-button (click)="cancelEdit()">
+          Cancel
+        </button>
+      }
+    </div>
+  </mat-card>
+</div>

@@ -1,0 +1,38 @@
+<div class="settings-container">
+  <mat-card>
+    <h2>Settings</h2>
+    <mat-divider></mat-divider>
+    <section class="settings-section">
+      <mat-slide-toggle [(ngModel)]="darkMode" (change)="toggleDarkMode()">
+        Dark Mode
+      </mat-slide-toggle>
+    </section>
+    <mat-divider></mat-divider>
+    <section class="settings-section">
+      <button mat-stroked-button color="primary" (click)="togglePasswordForm()">
+        <mat-icon>{{ showPasswordForm ? 'close' : 'lock' }}</mat-icon>
+        {{ showPasswordForm ? 'Cancel' : 'Change Password' }}
+      </button>
+      <div *ngIf="showPasswordForm" class="password-form-wrapper">
+        <form (ngSubmit)="changePassword()" #passwordForm="ngForm">
+          <mat-form-field appearance="outline">
+            <mat-label>Old Password</mat-label>
+            <input matInput type="password" [(ngModel)]="oldPassword" name="oldPassword" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>New Password</mat-label>
+            <input matInput type="password" [(ngModel)]="newPassword" name="newPassword" required minlength="6">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Confirm New Password</mat-label>
+            <input matInput type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required minlength="6">
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="submit" [disabled]="!passwordForm.form.valid || newPassword !== confirmPassword">
+            Change Password
+          </button>
+          <span *ngIf="passwordChanged" class="success-msg">Password changed!</span>
+        </form>
+      </div>
+    </section>
+  </mat-card>
+</div>

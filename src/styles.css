@@ -1,1 +1,113 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+:root {
+  --app-bar-height: 64px;
+  --bottom-nav-height: 67px;
+}
+
+/* Highlight.js VS Code-like theme for C# and general code */
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-link {
+  color: #569cd6;
+}
+.hljs,
+.hljs-subst {
+  color: #d4d4d4;
+}
+.hljs-string, .hljs-title, .hljs-name, .hljs-type, .hljs-attribute, .hljs-symbol, .hljs-bullet, .hljs-addition, .hljs-variable, .hljs-template-tag, .hljs-template-variable {
+  color: #ce9178;
+}
+.hljs-comment, .hljs-quote, .hljs-deletion {
+  color: #6a9955;
+  font-style: italic;
+}
+.hljs-meta {
+  color: #9cdcfe;
+}
+.hljs-number, .hljs-selector-attr, .hljs-selector-pseudo {
+  color: #b5cea8;
+}
+.hljs-built_in, .hljs-builtin-name {
+  color: #4ec9b0;
+}
+.hljs-params {
+  color: #9cdcfe;
+}
+.hljs-attr {
+  color: #dcdcaa;
+}
+.hljs-tag {
+  color: #569cd6;
+}
+.hljs-title.class_ {
+  color: #4ec9b0;
+}
+.hljs-title.function_ {
+  color: #dcdcaa;
+}
+.hljs-selector-id {
+  color: #d7ba7d;
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-strong {
+  font-weight: bold;
+}
+
+
+
+/* Fix: Ensure code blocks with language-* class are styled even if only <code> has the class */
+pre, code {
+  background: transparent;
+  color: inherit;
+  font-family: 'Consolas', 'Fira Mono', 'Menlo', 'Monaco', 'monospace';
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Style for <pre><code class="language-xxx">...</code></pre> and <code class="language-xxx">...</code> */
+pre code[class^="language-"], pre code[class*=" language-"],
+code[class^="language-"], code[class*=" language-"] {
+  background: #fff !important;
+  color: #1e1e1e !important;
+  border-radius: 6px;
+  padding: 16px 12px 16px 16px;
+  margin: 12px 0;
+  display: block;
+  overflow-x: auto;
+  font-family: 'Consolas', 'Fira Mono', 'Menlo', 'Monaco', 'monospace';
+  font-size: 15px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.code-block-container {
+  position: relative;
+  margin-bottom: 8px;
+}
+.code-block-container .copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 2px 10px;
+  cursor: pointer;
+  font-size: 15px;
+  opacity: 0.85;
+  transition: opacity 0.2s, background 0.2s;
+  color: #333;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.code-block-container .copy-btn:hover {
+  opacity: 1;
+  background: #f5f5f5;
+}
+.code-block-container pre {
+  margin-top: 0;
+  padding-top: 32px;
+}
